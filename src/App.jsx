@@ -17,6 +17,29 @@ function ProcessManager_Standalone(props) {
     const getUserShell = () => (process.env.SHELL || (os.platform() === 'win32' ? 'powershell.exe' : '/bin/sh'));
 
     useEffect(() => {
+        const FULLTAB_ID = 'fulltab-503-datacoreterminal';
+        let styleEl = document.getElementById(FULLTAB_ID);
+        if (!styleEl) {
+            styleEl = document.createElement('style');
+            styleEl.id = FULLTAB_ID;
+            styleEl.innerHTML = `
+                body > .app-container .status-bar,
+                .status-bar, .inline-title, .view-footer,
+                .workspace-leaf-content-footer, .mod-footer,
+                .embedded-backlinks { display: none !important; }
+                .workspace-leaf-content { padding: 0 !important; margin: 0 !important; }
+                .markdown-preview-view, .markdown-preview-section { padding: 0 !important; max-width: 100% !important; }
+                .markdown-preview-sizer { padding: 0 !important; margin: 0 !important; min-height: unset !important; }
+            `;
+            document.head.appendChild(styleEl);
+        }
+        return () => {
+            const el = document.getElementById(FULLTAB_ID);
+            if (el) el.remove();
+        };
+    }, []);
+
+    useEffect(() => {
         // Spawn ttyd on a random port (0)
         // -W makes it writable, -p 0 is random port, -w sets cwd
         const shell = getUserShell();
