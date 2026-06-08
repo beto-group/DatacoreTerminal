@@ -1,4 +1,4 @@
-export function StandaloneNotice({ text, visible }) {
+function StandaloneNotice({ text, visible }) {
     const styles = {
         notice: {
             position: 'fixed', bottom: '30px', left: '50%', transform: 'translateX(-50%)',
@@ -11,3 +11,5 @@ export function StandaloneNotice({ text, visible }) {
     };
     return <div style={styles.notice}>{text}</div>;
 }
+
+return { StandaloneNotice };

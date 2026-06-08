@@ -1,4 +1,7 @@
+
 ```datacorejsx
-const { View } = await dc.require(dc.headerLink(dc.resolvePath("DATACORE TERMINAL/src/index.jsx"), "View"));
-return <View />;
+const activeFile = dc.resolvePath("DATACORE TERMINAL");
+const folderPath = activeFile.substring(0, activeFile.lastIndexOf('/'));
+const { View } = await dc.require(folderPath + "/src/index.jsx");
+return await View({ folderPath });
 ```

@@ -1,6 +1,6 @@
 const { useEffect } = dc;
 
-export function StandaloneModal({ children, onClose }) {
+function StandaloneModal({ children, onClose }) {
     useEffect(() => {
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') {
@@ -24,3 +24,5 @@ export function StandaloneModal({ children, onClose }) {
         </div>
     );
 }
+
+return { StandaloneModal };

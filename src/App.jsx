@@ -3,10 +3,6 @@ const { spawn } = require('child_process');
 const path = require('path');
 const os = require('os');
 
-import { findNearestAncestorWithClass, findDirectChildByClass } from './utils/domUtils.jsx';
-import { StandaloneModal } from './components/StandaloneModal.jsx';
-import { StandaloneNotice } from './components/StandaloneNotice.jsx';
-
 // --- Terminal Styling Constants ---
 const THEME = {
   background: '#282a36', foreground: '#f8f8f2', red: '#ff5555',
@@ -17,7 +13,8 @@ const FONT_SETTINGS = {
     fontSize: 14,
 };
 
-export function ProcessManager_Standalone() {
+function ProcessManager_Standalone(props) {
+    const { domUtils: { findNearestAncestorWithClass, findDirectChildByClass }, StandaloneNotice } = props;
     const vaultPath = dc.app.vault.adapter.getBasePath();
     const uniqueWrapperClass = "interactive-wrapper-" + useRef(Math.random().toString(36).substr(2, 9)).current;
 
@@ -1742,3 +1739,5 @@ Any other command runs in shell with auto background detection` });
         </div>
     );
 }
+
+return { ProcessManager_Standalone };

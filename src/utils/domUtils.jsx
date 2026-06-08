@@ -1,4 +1,4 @@
-export function findNearestAncestorWithClass(element, className) {
+function findNearestAncestorWithClass(element, className) {
     if (!element) return null;
     let current = element.parentNode;
     while (current) {
@@ -10,7 +10,7 @@ export function findNearestAncestorWithClass(element, className) {
     return null;
 }
 
-export function findDirectChildByClass(parent, className) {
+function findDirectChildByClass(parent, className) {
     if (!parent) return null;
     for (const child of parent.children) {
         if (child.classList && child.classList.contains(className)) {
@@ -19,3 +19,5 @@ export function findDirectChildByClass(parent, className) {
     }
     return null;
 }
+
+return { findNearestAncestorWithClass, findDirectChildByClass };
