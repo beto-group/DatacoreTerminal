@@ -39,8 +39,8 @@ function ProcessManager_Standalone(props) {
             const output = data.toString();
             console.log("[ttyd]", output);
             
-            // Extract port. Example log: "[ NOTICE ] WS backend listening on port 53412"
-            const match = output.match(/listening on port (\d+)/);
+            // Extract port. Example log: "Listening on port: 53235" or "listening on port 53412"
+            const match = output.match(/listening on port:? (\d+)/i);
             if (match && match[1]) {
                 setPort(parseInt(match[1]));
             }
