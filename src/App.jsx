@@ -20,9 +20,13 @@ function ProcessManager_Standalone(props) {
         // Spawn ttyd on a random port (0)
         // -W makes it writable, -p 0 is random port, -w sets cwd
         const shell = getUserShell();
+        const shellArgs = [];
+        if (shell.endsWith('zsh') || shell.endsWith('bash')) {
+            shellArgs.push('-l');
+        }
         const absoluteFolderPath = path.isAbsolute(folderPath) ? folderPath : path.join(vaultPath, folderPath);
         const ttydPath = path.join(absoluteFolderPath, 'bin', 'ttyd');
-        const ttydArgs = ['-p', '0', '-W', '-w', vaultPath, shell];
+        const ttydArgs = ['-p', '0', '-W', '-w', vaultPath, shell, ...shellArgs];
         
         console.log("Spawning ttyd with args:", ttydArgs);
         
