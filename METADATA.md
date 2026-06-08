@@ -1,13 +1,13 @@
 ---
 author: beto.group
-version: 2.2.2
+version: 3.0.0
 id: datacore-terminal-503
 name: DATACORE TERMINAL
-description: A native terminal emulator running directly in Obsidian, providing shell access, background process management, and remote execution capabilities.
-status: experimental
-complexity: developer
+description: A self-contained native terminal interface powered by ttyd running directly in Obsidian, providing full interactive login shell access.
+status: stable
+complexity: basic
 category:
-  - integration
+  - utility
 compatibility:
   - Obsidian >=1.5.0
 repository: []

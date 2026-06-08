@@ -27,23 +27,22 @@
   <hr style="width:30%;">
 </div>
 
-Welcome to **Datacore Terminal**, a component leveraging Node.js's child_process module to spawn a real shell (zsh, bash, powershell, etc.), allowing users to run almost any command-line tool, manage background processes, and interact with their system without ever leaving Obsidian.
+Welcome to **Datacore Terminal**, a self-contained native terminal interface powered by `ttyd` and `xterm.js` that runs directly within Obsidian, providing full shell access to your local machine.
 
 ---
 
 ## ✨ Features
 
-### 🛡️ Native Shell Integration
-*   🖥️ **Spawns a real user shell process**, inheriting the system's PATH and environment. This allows it to run standard commands like `ls`, `git`, `npm`, `python`, and more.
-*   ⌨️ **Provides a familiar terminal interface** with a command prompt, input history (navigable with arrow keys), and tab-based autocompletion for common commands.
-*   ⚡ **Supports essential keyboard shortcuts** like Ctrl+C to interrupt a running process and Ctrl+L to clear the screen.
+### 🛡️ Full-Fidelity Terminal Emulator
+*   🖥️ **Native Shell Session**: Spawns a real user shell process (`zsh`, `bash`, etc.) running as a login shell (`-l`) to fully inherit your custom environment path, alias mappings, and configuration profiles (such as Homebrew, `opencode`, and user-defined scripts).
+*   🎨 **Full Xterm.js Power**: Delivers complete terminal emulation features, including ANSI color palettes, rich mouse events, scrollback buffers, and standard terminal controls.
+*   ⌨️ **Perfect Key Mappings**: Supports all interactive shell shortcut bindings (like `Ctrl+C` for interrupts, `Ctrl+D` for EOF, `Tab` for autocompletion, and history paging).
 
-### 🔐 Advanced Process Management
-*   ⏱️ **Background Processes**: Automatically detects long-running commands (like `npm run dev` or a local server) and runs them as background processes, allowing the user to continue using the terminal.
-*   📊 **Process Panel**: Features a dedicated panel to view all currently running background processes, showing their Process ID (PID), command, and runtime. Users can terminate any process directly from this UI.
-
-### 📐 Remote Execution via URI
-*   🔗 **Exposes a global window.startSystemProcess() function**, which can be called via the Obsidian Advanced URI plugin. This allows other notes, plugins, or external tools to remotely execute shell commands in the terminal.
+### ⚙️ Self-Contained & Dynamic Architecture
+*   📦 **Zero System Dependencies**: Bundles the precompiled `ttyd` binary locally under the component's `bin/` directory, requiring no global installation.
+*   🔄 **Dynamic Port Assignment**: Requests a random free port (`-p 0`) from the OS to launch the local websocket server, avoiding conflicts with other local dev servers.
+*   🔒 **Secure Port Bindings**: Binds strictly to the local loopback interface (`127.0.0.1`), ensuring access is isolated to your local device.
+*   🧹 **Graceful Cleanup**: Standard Unix process group termination (`process.kill(-pid)`) runs on component unmount, ensuring the terminal server and all spawned subprocesses clean up instantly when the note pane is closed.
 
 ---
 

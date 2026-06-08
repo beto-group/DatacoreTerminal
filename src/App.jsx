@@ -28,8 +28,6 @@ function ProcessManager_Standalone(props) {
         const ttydPath = path.join(absoluteFolderPath, 'bin', 'ttyd');
         const ttydArgs = ['-p', '0', '-W', '-w', vaultPath, shell, ...shellArgs];
         
-        console.log("Spawning ttyd with args:", ttydArgs);
-        
         const child = spawn(ttydPath, ttydArgs, {
             detached: true,
             stdio: ['ignore', 'pipe', 'pipe'],
@@ -41,7 +39,6 @@ function ProcessManager_Standalone(props) {
         // ttyd logs to stderr usually
         child.stderr.on('data', (data) => {
             const output = data.toString();
-            console.log("[ttyd]", output);
             
             // Extract port. Example log: "Listening on port: 53235" or "listening on port 53412"
             const match = output.match(/listening on port:? (\d+)/i);
@@ -54,10 +51,6 @@ function ProcessManager_Standalone(props) {
                 setError(output);
             }
         });
-        
-        child.stdout.on('data', (data) => {
-             console.log("[ttyd stdout]", data.toString());
-        });
 
         child.on('error', (err) => {
             console.error("ttyd spawn error:", err);
@@ -65,7 +58,6 @@ function ProcessManager_Standalone(props) {
         });
 
         child.on('exit', (code) => {
-            console.log(`ttyd exited with code ${code}`);
             if (code !== 0 && !port) {
                 setError(`ttyd exited unexpectedly with code ${code}`);
             }

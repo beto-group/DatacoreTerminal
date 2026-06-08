@@ -11,8 +11,9 @@ Welcome! This document outlines the core developer standards, process management
     *   Dynamic lifecycle hooks manage mounting and cleanups edge-to-edge.
 2.  **Anti-Bleed Style Isolation**:
     *   All styles must be scoped tightly under standard container class keys to avoid spilling into the Obsidian UI or interfering with active user themes.
-3.  **Process Management Safety**:
-    *   This component features a built-in process manager that keeps track of active background processes (e.g. `npm run dev`) and ensures all child processes are killed cleanly when the component unmounts using `process.kill(-pid)`.
+3.  **Native Terminal Execution & Lifecycle Safety**:
+    *   This component spawns a bundled `ttyd` server binary that hosts the terminal session.
+    *   Ensures that the child `ttyd` server and all its subprocesses (e.g. your active shell) are killed cleanly when the component unmounts using Unix process group signals (`process.kill(-pid)`).
 4.  **Sterile Zero-Dependency Flow**:
     *   The view must rely strictly on standard pre-loaded React hooks (`useState`, `useEffect`, `useRef`) provided by the `dc` host workspace compiler leaf and Node.js built-in APIs (`child_process`, `path`, `os`).
 
