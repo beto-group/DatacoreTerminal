@@ -1,9 +1,10 @@
 const { useState, useEffect, useRef, useCallback } = dc;
 const { spawn } = require('child_process');
 const os = require('os');
+const path = require('path');
 
 function ProcessManager_Standalone(props) {
-    const { domUtils: { findNearestAncestorWithClass, findDirectChildByClass } } = props;
+    const { domUtils: { findNearestAncestorWithClass, findDirectChildByClass }, folderPath } = props;
     const vaultPath = dc.app.vault.adapter.getBasePath();
     const uniqueWrapperClass = "ttyd-wrapper-" + useRef(Math.random().toString(36).substr(2, 9)).current;
     const containerRef = useRef(null);
@@ -19,11 +20,12 @@ function ProcessManager_Standalone(props) {
         // Spawn ttyd on a random port (0)
         // -W makes it writable, -p 0 is random port, -w sets cwd
         const shell = getUserShell();
+        const ttydPath = path.join(folderPath, 'bin', 'ttyd');
         const ttydArgs = ['-p', '0', '-W', '-w', vaultPath, shell];
         
         console.log("Spawning ttyd with args:", ttydArgs);
         
-        const child = spawn('ttyd', ttydArgs, {
+        const child = spawn(ttydPath, ttydArgs, {
             detached: true,
             stdio: ['ignore', 'pipe', 'pipe'],
             env: { ...process.env, TERM: 'xterm-256color' }
