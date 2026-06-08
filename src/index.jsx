@@ -5,6 +5,7 @@ async function View({ folderPath }) {
     return (
         <ProcessManager_Standalone 
             domUtils={domUtils} 
+            folderPath={folderPath}
         />
     );
 }
